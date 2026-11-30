@@ -11004,7 +11004,7 @@ function loadAvFrom(d) {
   if (!d || typeof d !== 'object') return;
   AV = avFrom(d);
   W.coins = Math.max(0, Math.floor(+d.coins || 0)); W.own = new Set(Array.isArray(d.own) ? d.own.filter((x) => typeof x === 'string').slice(0, 5000) : []); W.adm = typeof d.adm === 'string' && /^[0-9a-f]{40}$/.test(d.adm) ? d.adm : ''; // (🛡️ adm: the name of your admin code's claim, if you've used one)
-  W.pc = Math.max(0, Math.min(1e6, Math.floor(+d.pc || 0))); W.pcb = new Set(Array.isArray(d.pcb) ? d.pcb.filter((x) => typeof x === 'string' && /^[a-z]{1,3}\d{1,3}$/.test(x)).slice(0, 600) : []); // (💎 Premium Blox Coins, and what you bought with them) W.day = String(d.day || ''); W.at = +d.at || 0;
+  W.pc = Math.max(0, Math.min(1e6, Math.floor(+d.pc || 0))); W.pcb = new Set(Array.isArray(d.pcb) ? d.pcb.filter((x) => typeof x === 'string' && /^[a-z]{1,3}\d{1,3}$/.test(x)).slice(0, 600) : []); /* (💎 Premium Blox Coins, and what you bought with them) */ W.day = String(d.day || ''); W.at = +d.at || 0; // (v138: these two had slipped behind the comment, so the daily bonus came every time the page opened)
   const a = d.ach && typeof d.ach === 'object' ? d.ach : {}, c = {};
   if (a.c && typeof a.c === 'object') for (const k in a.c) if (+a.c[k] > 0) c[k] = +a.c[k];
   W.ach = { c, got: new Set(Array.isArray(a.got) ? a.got.filter((x) => ACH.some((A) => A.id === x)) : []) };
